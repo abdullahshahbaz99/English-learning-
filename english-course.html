@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20-Day English Mastery Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --cream: #faf7f2;
+    --gold: #c9952a;
+    --gold-light: #f0d080;
+    --rust: #c94a2a;
+    --sage: #4a7c59;
+    --card: #ffffff;
+    --border: #e8e0d4;
+    --muted: #8a7f72;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,149,42,0.05) 40px,
+      rgba(201,149,42,0.05) 41px
+    );
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 8vw, 68px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .hero p {
+    font-size: 16px;
+    color: rgba(250,247,242,0.65);
+    max-width: 480px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.5);
+    margin-top: 2px;
+  }
+
+  /* PHASE NAV */
+  .phase-nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    scrollbar-width: none;
+  }
+  .phase-nav::-webkit-scrollbar { display: none; }
+  .phase-btn {
+    padding: 16px 20px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .phase-btn.active { color: var(--ink); border-bottom-color: var(--gold); }
+  .phase-btn:hover { color: var(--ink); }
+
+  /* MAIN */
+  main { max-width: 860px; margin: 0 auto; padding: 40px 16px 80px; }
+
+  .phase-section { display: none; }
+  .phase-section.visible { display: block; }
+
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--gold);
+  }
+  .phase-icon { font-size: 40px; flex-shrink: 0; }
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .phase-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* DAY CARDS */
+  .days-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .day-card {
+    background: white;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .day-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    background: var(--ink);
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+  .day-num.gold { background: var(--gold); }
+  .day-num.rust { background: var(--rust); }
+  .day-num.sage { background: var(--sage); }
+
+  .day-title-area { flex: 1; }
+  .day-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .day-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 3px 8px;
+    background: var(--cream);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .tag.speaking { background: #fff5e0; color: #9a6800; border-color: #f0d080; }
+  .tag.grammar { background: #e8f5ee; color: #2d6644; border-color: #b0dfc0; }
+  .tag.vocabulary { background: #fde8e3; color: #8a2a18; border-color: #f0b0a0; }
+  .tag.listening { background: #e3eafd; color: #1a3480; border-color: #a0b8f0; }
+
+  .day-toggle {
+    font-size: 20px;
+    color: var(--muted);
+    transition: transform 0.3s;
+  }
+  .day-card.open .day-toggle { transform: rotate(180deg); }
+
+  .day-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .day-card.open .day-body { display: block; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 20px 0 10px;
+  }
+
+  .lesson-block {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333;
+  }
+  .lesson-block strong { color: var(--ink); }
+
+  ul.lesson-list {
+    padding-left: 0;
+    list-style: none;
+  }
+  ul.lesson-list li {
+    padding: 8px 0 8px 20px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.7;
+    border-bottom: 1px solid var(--border);
+    color: #333;
+  }
+  ul.lesson-list li:last-child { border-bottom: none; }
+  ul.lesson-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .tip-box {
+    background: #fff9ee;
+    border: 1px solid var(--gold-light);
+    padding: 14px 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #5a4010;
+  }
+  .tip-box::before {
+    content: '💡 Teacher\'s Tip: ';
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .homework-box {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 16px 18px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .homework-box::before {
+    content: '📝 Daily Homework: ';
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex;
+    gap: 0;
+    margin-bottom: 40px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .timeline::-webkit-scrollbar { display: none; }
+  .tl-phase {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .tl-phase:nth-child(1) { background: #f5f0e8; color: #5a4010; border-top: 4px solid var(--gold); }
+  .tl-phase:nth-child(2) { background: #e8f5ee; color: #2d6644; border-top: 4px solid var(--sage); }
+  .tl-phase:nth-child(3) { background: #fde8e3; color: #8a2a18; border-top: 4px solid var(--rust); }
+  .tl-phase:nth-child(4) { background: #e3eafd; color: #1a3480; border-top: 4px solid #3a6ae0; }
+  .tl-days { font-size: 18px; font-weight: 700; font-family: 'Playfair Display', serif; margin-bottom: 2px; }
+
+  /* FOOTER NOTE */
+  .footer-note {
+    text-align: center;
+    margin-top: 60px;
+    padding: 32px;
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .footer-note h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--gold);
+  }
+  .footer-note p { font-size: 13px; color: rgba(250,247,242,0.6); line-height: 1.8; max-width: 500px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Your Personal English Teacher</div>
+  <h1>20-Day English<br><em>Mastery</em> Course</h1>
+  <p>A structured journey from beginner to confident speaker — every lesson, every practice, every breakthrough.</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">20</div><div class="stat-label">Days</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Phases</div></div>
+    <div class="stat"><div class="stat-num">60+</div><div class="stat-label">Lessons</div></div>
+    <div class="stat"><div class="stat-num">1</div><div class="stat-label">Goal: Fluency</div></div>
+  </div>
+</div>
+
+<nav class="phase-nav">
+  <button class="phase-btn active" onclick="showPhase(0)">Phase 1: Foundation</button>
+  <button class="phase-btn" onclick="showPhase(1)">Phase 2: Building</button>
+  <button class="phase-btn" onclick="showPhase(2)">Phase 3: Expression</button>
+  <button class="phase-btn" onclick="showPhase(3)">Phase 4: Fluency</button>
+</nav>
+
+<main>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <div class="tl-phase"><div class="tl-days">Days 1–5</div>Foundation<br>Basics & Sounds</div>
+    <div class="tl-phase"><div class="tl-days">Days 6–10</div>Building<br>Grammar & Words</div>
+    <div class="tl-phase"><div class="tl-days">Days 11–15</div>Expression<br>Sentences & Talk</div>
+    <div class="tl-phase"><div class="tl-days">Days 16–20</div>Fluency<br>Real-World English</div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <section class="phase-section visible" id="phase-0">
+    <div class="phase-header">
+      <div class="phase-icon">🔤</div>
+      <div>
+        <div class="phase-title">Phase 1: Foundation (Days 1–5)</div>
+        <div class="phase-desc">Build your base. You'll learn the alphabet, pronunciation, essential greetings, and the most important words in English. No grammar pressure — just familiarity with the language.</div>
+      </div>
+    </div>
+    <div class="days-grid">
+
+      <!-- DAY 1 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num gold">D1</div>
+          <div class="day-title-area">
+            <div class="day-title">Alphabet, Sounds & Pronunciation</div>
+            <div class="day-tags"><span class="tag listening">Listening</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">Master all 26 letters and their sounds. English pronunciation is not always logical — the key is to hear it, repeat it, and feel comfortable with the sounds before worrying about spelling rules.</div>
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Vowels (A, E, I, O, U):</strong> Each has a short and long sound. Example: "cat" vs "cake" (short A vs long A). Practice each pair 10 times out loud.</li>
+            <li><strong>Consonants:</strong> Focus on tricky ones — B vs V ("bat/vat"), TH sound ("the, this, that"), and the silent letters in words like "know" and "write".</li>
+            <li><strong>Phonics warmup:</strong> Say the alphabet slowly, then at normal speed. Record yourself and listen back.</li>
+            <li><strong>Your first 10 words:</strong> Hello, Yes, No, Please, Thank you, Sorry, Good, Bad, Water, Food — practise saying each clearly.</li>
+          </ul>
+          <div class="tip-box">Focus on your mouth shape. English sounds come from specific positions. Watch your lips in a mirror when practising "V" and "TH" — these are sounds many learners skip.</div>
+          <div class="homework-box">Write all 26 letters. Next to each, write one word starting with that letter. Say every word out loud 3 times before sleeping.</div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num gold">D2</div>
+          <div class="day-title-area">
+            <div class="day-title">Greetings & Introductions</div>
+            <div class="day-tags"><span class="tag speaking">Speaking</span><span class="tag vocabulary">Vocabulary</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">The first thing you say matters. Today you learn how to greet people formally and informally, introduce yourself, and ask basic questions about others.</div>
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Formal greetings:</strong> "Good morning / Good afternoon / Good evening / How do you do?" — used with strangers, bosses, elders.</li>
+            <li><strong>Informal greetings:</strong> "Hi / Hey / What's up? / How are you? / How's it going?" — used with friends.</li>
+            <li><strong>Introducing yourself:</strong> "My name is ___. I am from ___. I am ___ years old. Nice to meet you."</li>
+            <li><strong>Asking about others:</strong> "What is your name? Where are you from? What do you do?"</li>
+            <li><strong>Saying goodbye:</strong> "Goodbye / See you later / Take care / Have a great day!"</li>
+          </ul>
+          <div class="tip-box">Practise the full introduction as one flowing speech: "Hi! My name is ___. I'm from ___. Nice to meet you!" Say it 20 times until it feels automatic — this is your confidence base.</div>
+          <div class="homework-box">Introduce yourself in the mirror 5 times. Write a short introduction (3–4 sentences) and memorise it.</div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num gold">D3</div>
+          <div class="day-title-area">
+            <div class="day-title">Essential Vocabulary — 100 Core Words</div>
+            <div class="day-tags"><span class="tag vocabulary">Vocabulary</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">The top 100 most-used English words make up 50% of all everyday speech. Today you learn and practise them in groups.</div>
+          <div class="section-label">Word Groups to Learn</div>
+          <ul class="lesson-list">
+            <li><strong>Pronouns:</strong> I, You, He, She, It, We, They, Me, My, Your, His, Her, Our, Their</li>
+            <li><strong>Common verbs:</strong> be, have, do, say, go, get, make, know, think, see, come, want, look, use, feel, try, ask, need, seem, tell, become, show, leave, call</li>
+            <li><strong>Common nouns:</strong> time, year, people, way, day, man, woman, child, world, life, hand, part, place, case, week, company, system, program, work, government</li>
+            <li><strong>Adjectives:</strong> good, new, first, last, long, great, little, own, right, big, high, different, small, large, next, early, young, important, few, old</li>
+            <li><strong>Connectors:</strong> and, or, but, so, because, if, when, then, also, but, however, although, while</li>
+          </ul>
+          <div class="tip-box">Don't try to memorise all 100 in one sit. Split them into 5 groups of 20. Learn Group 1 in the morning, Group 2 at lunch, and review all in the evening.</div>
+          <div class="homework-box">Make 5 simple sentences using words from today's list. Example: "I want to go home." "She is a good woman."</div>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num gold">D4</div>
+          <div class="day-title-area">
+            <div class="day-title">Numbers, Time & Days of the Week</div>
+            <div class="day-tags"><span class="tag vocabulary">Vocabulary</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">Numbers, dates and time are used in every conversation. Shopping, scheduling, telling stories — you need these tools daily.</div>
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Cardinal numbers:</strong> One to twenty (1–20), then tens: thirty, forty, fifty… one hundred, one thousand. Say each while writing it.</li>
+            <li><strong>Ordinal numbers:</strong> First, second, third, fourth… (used for dates: "the 5th of April")</li>
+            <li><strong>Days:</strong> Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Tip: "Mon–Fri = weekdays. Sat–Sun = weekend."</li>
+            <li><strong>Months:</strong> January through December. Notice: months are always CAPITALISED in English.</li>
+            <li><strong>Telling time:</strong> "It is three o'clock." / "It is half past four." / "It is quarter to seven." / "It is 8:45."</li>
+          </ul>
+          <div class="tip-box">Practice by narrating your own schedule: "Today is Monday. It is 9 o'clock. I am at home." This builds the habit of thinking in English about real events.</div>
+          <div class="homework-box">Write today's full date ("Monday, the 20th of April, 2026") and say the time every hour for the rest of the day — out loud in English.</div>
+        </div>
+      </div>
+
+      <!-- DAY 5 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num gold">D5</div>
+          <div class="day-title-area">
+            <div class="day-title">Colours, Food, Family & Everyday Objects</div>
+            <div class="day-tags"><span class="tag vocabulary">Vocabulary</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">Expand your vocabulary into the real world around you. Today you name things you actually see and use every day — and start connecting English to your real environment.</div>
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Colours:</strong> Red, blue, green, yellow, black, white, orange, purple, pink, brown, grey, gold, silver</li>
+            <li><strong>Food vocabulary:</strong> Bread, rice, water, milk, egg, meat, chicken, fish, fruit, vegetable, sugar, salt, coffee, tea, juice</li>
+            <li><strong>Family:</strong> Mother, father, sister, brother, son, daughter, husband, wife, grandmother, grandfather, cousin, aunt, uncle</li>
+            <li><strong>Home objects:</strong> Table, chair, door, window, bed, phone, book, pen, bag, cup, plate, key, car</li>
+            <li><strong>Body parts:</strong> Head, eyes, ears, nose, mouth, hands, arms, legs, feet, heart</li>
+          </ul>
+          <div class="tip-box">Label 10 objects in your home with sticky notes in English today. Every time you touch or see the object, say its name out loud. Immersion starts at home.</div>
+          <div class="homework-box">Describe your family to yourself: "I have a mother. Her name is ___. I have one brother. He is ___ years old." Describe 5 family members.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PHASE 2 -->
+  <section class="phase-section" id="phase-1">
+    <div class="phase-header">
+      <div class="phase-icon">🏗️</div>
+      <div>
+        <div class="phase-title">Phase 2: Building Blocks (Days 6–10)</div>
+        <div class="phase-desc">Now we add structure. You'll learn sentence construction, verb tenses, questions, and how to form complete thoughts — the engine of real communication.</div>
+      </div>
+    </div>
+    <div class="days-grid">
+
+      <!-- DAY 6 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num sage">D6</div>
+          <div class="day-title-area">
+            <div class="day-title">Basic Sentence Structure (Subject + Verb + Object)</div>
+            <div class="day-tags"><span class="tag grammar">Grammar</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">Every English sentence has a basic formula: <strong>Subject → Verb → Object</strong>. Master this structure and you can build thousands of sentences immediately.</div>
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>The formula:</strong> "I (S) eat (V) rice (O)." / "She (S) reads (V) a book (O)." / "They (S) play (V) football (O)."</li>
+            <li><strong>The verb "To Be":</strong> I am / You are / He is / She is / It is / We are / They are. This is the most used verb in English.</li>
+            <li><strong>Positive sentences:</strong> "I am happy." "She is a teacher." "We are at home."</li>
+            <li><strong>Negative sentences:</strong> Add "not" after the verb: "I am not sad." "He is not here." "They are not ready."</li>
+            <li><strong>Contractions:</strong> I'm, You're, He's, She's, It's, We're, They're — used in natural spoken English constantly.</li>
+          </ul>
+          <div class="tip-box">Think of sentences like LEGO blocks. Subject = who. Verb = action. Object = what/who the action is about. Build 20 sentences today using this formula.</div>
+          <div class="homework-box">Write 10 positive and 5 negative sentences about yourself and your life. Use "to be" in all of them.</div>
+        </div>
+      </div>
+
+      <!-- DAY 7 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num sage">D7</div>
+          <div class="day-title-area">
+            <div class="day-title">Present Tense — Talking About Now & Habits</div>
+            <div class="day-tags"><span class="tag grammar">Grammar</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">The Present Simple tense is how you describe daily life, habits, facts, and feelings. It is the most important tense for a beginner.</div>
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Present Simple formula:</strong> Subject + base verb. "I work." "She cooks." "They study." — Add -s/-es for he/she/it: "He works. She cooks."</li>
+            <li><strong>Negative:</strong> Subject + do/does + not + verb. "I do not like coffee." "She does not drive."</li>
+            <li><strong>Questions:</strong> Do/Does + Subject + verb? "Do you speak English?" "Does he play guitar?"</li>
+            <li><strong>Time expressions:</strong> always, usually, often, sometimes, rarely, never — "I always wake up at 7." "She never drinks alcohol."</li>
+            <li><strong>Present Continuous (right now):</strong> Subject + am/is/are + verb-ing. "I am eating." "She is sleeping." "They are talking."</li>
+          </ul>
+          <div class="tip-box">Describe your morning routine in English using Present Simple: "I wake up at 7. I brush my teeth. I eat breakfast. I drink tea." This is real practice.</div>
+          <div class="homework-box">Write your full daily routine in English (8–10 sentences). Then practise saying it out loud smoothly.</div>
+        </div>
+      </div>
+
+      <!-- DAY 8 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num sage">D8</div>
+          <div class="day-title-area">
+            <div class="day-title">Asking Questions — The 5 W's + How</div>
+            <div class="day-tags"><span class="tag speaking">Speaking</span><span class="tag grammar">Grammar</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">Conversations depend on questions. Who, What, Where, When, Why, and How are the tools that keep conversations alive and show people you're engaged.</div>
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>WHO:</strong> "Who is he?" "Who are you talking to?" — asking about people.</li>
+            <li><strong>WHAT:</strong> "What is your name?" "What do you do?" "What time is it?" — asking for information.</li>
+            <li><strong>WHERE:</strong> "Where are you from?" "Where do you live?" "Where is the bathroom?" — asking about places.</li>
+            <li><strong>WHEN:</strong> "When is your birthday?" "When does the meeting start?" — asking about time.</li>
+            <li><strong>WHY:</strong> "Why are you laughing?" "Why did you leave?" — asking for reasons.</li>
+            <li><strong>HOW:</strong> "How are you?" "How do you say this?" "How much does it cost?" — asking about manner or quantity.</li>
+          </ul>
+          <div class="tip-box">Questions are the secret to never running out of things to say. When a conversation goes quiet, ask a question. Practice forming one question for each W+H word every day.</div>
+          <div class="homework-box">Write 2 questions for each of the 6 question words (12 questions total). Practise asking them as if talking to a friend.</div>
+        </div>
+      </div>
+
+      <!-- DAY 9 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num sage">D9</div>
+          <div class="day-title-area">
+            <div class="day-title">Past Tense — Telling Stories & Experiences</div>
+            <div class="day-tags"><span class="tag grammar">Grammar</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">To share experiences, explain what happened, and hold conversations — you MUST know the past tense. Today we tackle both regular and key irregular verbs.</div>
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Regular past tense:</strong> Add -ed to the verb. Walk → walked. Talk → talked. Work → worked. Play → played. Watch → watched.</li>
+            <li><strong>Key irregular verbs (memorise these):</strong> go→went, have→had, be→was/were, see→saw, say→said, get→got, make→made, come→came, know→knew, take→took, eat→ate, give→gave, think→thought, find→found</li>
+            <li><strong>Negative past:</strong> Subject + did not + base verb. "I did not go." "She did not see him."</li>
+            <li><strong>Past questions:</strong> Did + Subject + verb? "Did you eat?" "Did she call?"</li>
+            <li><strong>Time markers:</strong> yesterday, last week, last year, ago, before, in 2020 — always used with past tense.</li>
+          </ul>
+          <div class="tip-box">Tell the story of your yesterday in English: "Yesterday I woke up at 7. I had breakfast. I went to..." This simple exercise builds fluency faster than any textbook exercise.</div>
+          <div class="homework-box">Write 10 sentences about what you did yesterday using past tense. Include at least 5 irregular verbs.</div>
+        </div>
+      </div>
+
+      <!-- DAY 10 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num sage">D10</div>
+          <div class="day-title-area">
+            <div class="day-title">Future Tense + Review of Phases 1 & 2</div>
+            <div class="day-tags"><span class="tag grammar">Grammar</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">Learn to talk about plans, predictions, and intentions — then do a full review of everything you've learned so far in a conversation simulation.</div>
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Will (predictions/decisions):</strong> "I will call you tomorrow." "It will rain today." "She will pass the exam."</li>
+            <li><strong>Going to (plans):</strong> "I am going to visit my friend." "We are going to cook dinner." — used for already-planned actions.</li>
+            <li><strong>Future time markers:</strong> tomorrow, next week, next month, in the future, soon, later, tonight</li>
+            <li><strong>Future negative:</strong> "I will not be late." "He is not going to come."</li>
+            <li><strong>Review exercise:</strong> Describe your life in 3 tenses — "I usually wake up at 7 (present). Yesterday I woke up at 8 (past). Tomorrow I will wake up at 6 (future)."</li>
+          </ul>
+          <div class="tip-box">By now you should be able to handle a basic conversation. Try this: introduce yourself, describe what you do daily, talk about yesterday, and share one plan for the future — all in one short paragraph.</div>
+          <div class="homework-box">Write a paragraph (8–10 sentences) that uses ALL 3 tenses. Talk about your life: present habits, past memories, and future plans.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PHASE 3 -->
+  <section class="phase-section" id="phase-2">
+    <div class="phase-header">
+      <div class="phase-icon">🗣️</div>
+      <div>
+        <div class="phase-title">Phase 3: Expression & Real Conversation (Days 11–15)</div>
+        <div class="phase-desc">Grammar is the tool — expression is the art. You'll learn to describe, compare, give opinions, tell stories, and handle real-world situations confidently.</div>
+      </div>
+    </div>
+    <div class="days-grid">
+
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num rust">D11</div>
+          <div class="day-title-area">
+            <div class="day-title">Describing People, Places & Things</div>
+            <div class="day-tags"><span class="tag vocabulary">Vocabulary</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Adjective placement:</strong> In English, adjectives come BEFORE the noun. "A beautiful woman." "A tall building." "A difficult question."</li>
+            <li><strong>Describing people:</strong> tall/short, fat/thin, young/old, beautiful/handsome, funny/serious, kind/rude, smart/lazy, loud/quiet</li>
+            <li><strong>Describing places:</strong> big/small, clean/dirty, busy/quiet, modern/old, near/far, cheap/expensive, safe/dangerous</li>
+            <li><strong>Describing feelings:</strong> happy, sad, angry, excited, scared, confused, tired, bored, surprised, proud, nervous, confident</li>
+            <li><strong>Strong adjectives:</strong> Instead of "very good" → "excellent". Instead of "very bad" → "terrible". Instead of "very big" → "huge".</li>
+          </ul>
+          <div class="tip-box">Strong adjectives make you sound fluent immediately. Swap "very beautiful" for "stunning", "very tired" for "exhausted". This is the vocabulary of quality English.</div>
+          <div class="homework-box">Describe 3 people you know and 2 places you've visited. Write 4–5 sentences about each using adjectives.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num rust">D12</div>
+          <div class="day-title-area">
+            <div class="day-title">Comparisons & Giving Opinions</div>
+            <div class="day-tags"><span class="tag grammar">Grammar</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Comparative (-er / more):</strong> "English is easier than Arabic." "She is more intelligent than him." Rule: short adjectives + er. Long adjectives = more + adjective.</li>
+            <li><strong>Superlative (-est / most):</strong> "He is the tallest in the class." "That is the most beautiful city I've seen."</li>
+            <li><strong>Giving opinions:</strong> "I think that…" / "In my opinion…" / "I believe…" / "As far as I know…" / "I feel that…"</li>
+            <li><strong>Agreeing:</strong> "I agree." / "Exactly!" / "That's right." / "Absolutely." / "I think so too."</li>
+            <li><strong>Disagreeing politely:</strong> "I'm not sure about that." / "I see your point, but…" / "Actually, I think…" / "I disagree, because…"</li>
+          </ul>
+          <div class="tip-box">Opinions are the heart of English conversation. A person who can say "I think that… because…" sounds ten times more fluent than one who just states facts. Always give a reason for your opinion.</div>
+          <div class="homework-box">Write 5 opinions about topics you care about. Use "I think/believe/feel that" and add a reason with "because".</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num rust">D13</div>
+          <div class="day-title-area">
+            <div class="day-title">Everyday Situations — Shopping, Directions, Restaurants</div>
+            <div class="day-tags"><span class="tag speaking">Speaking</span><span class="tag vocabulary">Vocabulary</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Shopping:</strong> "How much does this cost?" / "Do you have this in size medium?" / "Can I try this on?" / "I'll take it." / "Do you accept card?"</li>
+            <li><strong>Asking for directions:</strong> "Excuse me, how do I get to ___?" / "Turn left/right at the ___." / "Go straight ahead." / "It's next to / opposite / behind ___."</li>
+            <li><strong>At a restaurant:</strong> "A table for two, please." / "Can I see the menu?" / "I'd like to order ___." / "What do you recommend?" / "Could I have the bill, please?"</li>
+            <li><strong>Polite requests:</strong> "Could you please…?" / "Would you mind…?" / "May I…?" — these are KEY for sounding polite in English.</li>
+            <li><strong>Apologising:</strong> "I'm sorry." / "I apologise." / "Excuse me." / "My mistake." / "I didn't mean to."</li>
+          </ul>
+          <div class="tip-box">Role-play these situations at home. Pretend you are in a shop or restaurant and say the phrases out loud. Doing it physically, even alone, builds muscle memory for real situations.</div>
+          <div class="homework-box">Write 3 short dialogues: one in a shop, one asking for directions, one at a restaurant. 6–8 lines each.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num rust">D14</div>
+          <div class="day-title-area">
+            <div class="day-title">Connecting Ideas — Linking Words & Complex Sentences</div>
+            <div class="day-tags"><span class="tag grammar">Grammar</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Adding ideas:</strong> "and, also, in addition, furthermore, as well as" — "I like tea and I also enjoy coffee."</li>
+            <li><strong>Contrasting:</strong> "but, however, although, even though, on the other hand" — "I wanted to go, but I was tired."</li>
+            <li><strong>Giving reasons:</strong> "because, since, as, due to, as a result" — "I was late because there was traffic."</li>
+            <li><strong>Showing results:</strong> "so, therefore, as a result, that is why" — "It was raining, so I stayed home."</li>
+            <li><strong>Time connectors:</strong> "when, after, before, while, until, as soon as" — "I will call you when I arrive."</li>
+          </ul>
+          <div class="tip-box">Simple sentences = beginner. Linked sentences = intermediate. "I was tired. I slept." sounds basic. "I was so tired that I fell asleep immediately." sounds fluent. Use connectors to glue your ideas.</div>
+          <div class="homework-box">Rewrite 5 pairs of simple sentences into single connected sentences using linking words from today.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num rust">D15</div>
+          <div class="day-title-area">
+            <div class="day-title">Storytelling — How to Tell a Great Story in English</div>
+            <div class="day-tags"><span class="tag speaking">Speaking</span><span class="tag vocabulary">Vocabulary</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Story structure:</strong> Setting → Event → Problem → Solution → Ending. This works for any story.</li>
+            <li><strong>Opening phrases:</strong> "Let me tell you about…" / "This is a funny story…" / "You won't believe what happened…"</li>
+            <li><strong>Building tension:</strong> "Suddenly…" / "Out of nowhere…" / "Then, unexpectedly…" / "At that moment…"</li>
+            <li><strong>Keeping interest:</strong> Use emotions. "I was terrified." "She was absolutely furious." "We couldn't stop laughing."</li>
+            <li><strong>Closing a story:</strong> "In the end…" / "Eventually…" / "Looking back, I think…" / "The lesson I learned was…"</li>
+          </ul>
+          <div class="tip-box">The best way to become a great English speaker is to become a good storyteller. People remember stories, not grammar rules. Practice telling one short story every day from now on.</div>
+          <div class="homework-box">Tell (write and speak aloud) a story about something that happened to you recently. Aim for 8–10 sentences with a beginning, middle, and end.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PHASE 4 -->
+  <section class="phase-section" id="phase-3">
+    <div class="phase-header">
+      <div class="phase-icon">🚀</div>
+      <div>
+        <div class="phase-title">Phase 4: Fluency Sprint (Days 16–20)</div>
+        <div class="phase-desc">The final stretch. You'll tackle advanced vocabulary, professional English, natural conversation habits, and build the confidence to speak without hesitation.</div>
+      </div>
+    </div>
+    <div class="days-grid">
+
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num">D16</div>
+          <div class="day-title-area">
+            <div class="day-title">Phrasal Verbs & Natural English Expressions</div>
+            <div class="day-tags"><span class="tag vocabulary">Vocabulary</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Essential phrasal verbs:</strong> give up (quit), find out (discover), look forward to (anticipate), put off (postpone), turn up (arrive), get along with (have a good relationship), carry on (continue), run out of (have no more)</li>
+            <li><strong>Common idioms:</strong> "Hit the nail on the head" (exactly right), "Under the weather" (feeling sick), "Break the ice" (start a conversation), "Once in a blue moon" (rarely), "Bite the bullet" (endure something hard)</li>
+            <li><strong>Filler phrases fluent speakers use:</strong> "You know what I mean?" / "To be honest…" / "The thing is…" / "Actually…" / "I mean…" / "Kind of…"</li>
+            <li><strong>Showing enthusiasm:</strong> "That's brilliant!" / "No way!" / "Seriously?" / "That's amazing!" / "I can't believe it!"</li>
+          </ul>
+          <div class="tip-box">Native speakers use phrasal verbs constantly. If you know 50 common phrasal verbs, you will understand 90% of natural English conversation. Learn them in context, not in isolation.</div>
+          <div class="homework-box">Choose 5 phrasal verbs and use each in 2 sentences. Say them out loud until they sound natural.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num">D17</div>
+          <div class="day-title-area">
+            <div class="day-title">Professional & Formal English</div>
+            <div class="day-tags"><span class="tag speaking">Speaking</span><span class="tag vocabulary">Vocabulary</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Formal vs informal:</strong> "Hi" (informal) → "Good morning" (formal). "Wanna" → "Would you like to". "Can I?" → "May I?" / "Would it be possible to?"</li>
+            <li><strong>Email language:</strong> "Dear Mr/Ms ___," / "I hope this email finds you well." / "I am writing to…" / "Please find attached…" / "I look forward to hearing from you." / "Kind regards,"</li>
+            <li><strong>Meetings & presentations:</strong> "I'd like to begin by…" / "To summarise…" / "Moving on to the next point…" / "Are there any questions?"</li>
+            <li><strong>Polite disagreement at work:</strong> "I appreciate your point, however…" / "With respect, I think…" / "Could we consider an alternative?"</li>
+            <li><strong>Asking for clarification:</strong> "Could you please clarify what you mean?" / "I'm not sure I understand. Could you repeat that?" / "Do you mean…?"</li>
+          </ul>
+          <div class="tip-box">Professional English sounds more formal but not more complicated. The key shift is slowing down, choosing words carefully, and being polite. Confidence in formal settings comes from having these phrases ready.</div>
+          <div class="homework-box">Write a short formal email introducing yourself to a new colleague. Use at least 5 professional phrases from today.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num">D18</div>
+          <div class="day-title-area">
+            <div class="day-title">Listening & Pronunciation Mastery</div>
+            <div class="day-tags"><span class="tag listening">Listening</span><span class="tag speaking">Speaking</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Lessons</div>
+          <ul class="lesson-list">
+            <li><strong>Stress patterns:</strong> In English, one syllable in a word is stressed (louder/longer). PHO-to-graph. pho-TO-gra-phy. Learning stress makes you sound natural.</li>
+            <li><strong>Sentence stress:</strong> The IMPORTANT words in a sentence are stressed. "I WANT to GO to LONDON." The content words are stronger than the function words.</li>
+            <li><strong>Connected speech:</strong> Native speakers link words: "Did you eat?" sounds like "Dija eat?" / "Going to" sounds like "gonna". Don't be confused by this — it's normal.</li>
+            <li><strong>Listening practice method:</strong> Watch a 2-minute English video. Watch again with subtitles. Shadow (speak along) with the speaker. This is the fastest way to improve accent.</li>
+            <li><strong>Improve your accent:</strong> Record yourself speaking. Compare to native speakers. Focus on ONE sound you find difficult — practise it daily for a week.</li>
+          </ul>
+          <div class="tip-box">The shadowing technique is used by language professionals worldwide. Find a speaker whose English accent you like on YouTube, and imitate them exactly — speed, rhythm, emotion, pauses. Copy everything.</div>
+          <div class="homework-box">Find a 2-minute English video on YouTube. Watch 3 times: once normally, once with subtitles, once while shadowing out loud.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num">D19</div>
+          <div class="day-title-area">
+            <div class="day-title">Full Conversation Simulation — Real Scenarios</div>
+            <div class="day-tags"><span class="tag speaking">Speaking</span><span class="tag listening">Listening</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">Today is pure practice. No new grammar — only speaking. You will rehearse 5 realistic English conversations from start to finish. This is your most important day.</div>
+          <div class="section-label">Scenarios to Practise</div>
+          <ul class="lesson-list">
+            <li><strong>Scenario 1 — First meeting:</strong> Meet someone new at an event. Introduce yourself, ask about them, find common interests, say goodbye warmly. (8–10 exchanges)</li>
+            <li><strong>Scenario 2 — Job interview:</strong> "Tell me about yourself." "What are your strengths?" "Why do you want this job?" "Where do you see yourself in 5 years?" — Prepare and practise answers.</li>
+            <li><strong>Scenario 3 — Phone call:</strong> Call to book an appointment. Confirm details, ask questions, end the call politely.</li>
+            <li><strong>Scenario 4 — Disagreement:</strong> A friend says something you disagree with. Politely share your view, listen to theirs, reach a respectful conclusion.</li>
+            <li><strong>Scenario 5 — Storytelling moment:</strong> Someone asks: "Tell me something interesting about yourself." Share a 1-minute story that's engaging, clear, and ends well.</li>
+          </ul>
+          <div class="tip-box">Record yourself doing each scenario. Play it back. You will immediately notice what to improve. Most people avoid recording themselves — don't. It is the most honest feedback you can get.</div>
+          <div class="homework-box">Record yourself doing all 5 scenarios. Listen back once. Note 3 things you want to improve. Practise those 3 things before tomorrow.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-num">D20</div>
+          <div class="day-title-area">
+            <div class="day-title">Day 20 — Graduation: Your English Life Going Forward</div>
+            <div class="day-tags"><span class="tag speaking">Speaking</span><span class="tag vocabulary">Vocabulary</span></div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="section-label">Today's Focus</div>
+          <div class="lesson-block">You have come a long way. Today is about consolidating everything, celebrating your progress, and building a realistic plan to continue growing. Fluency is a journey — this is day one of the rest of it.</div>
+          <div class="section-label">Final Review & Celebration</div>
+          <ul class="lesson-list">
+            <li><strong>Final speaking test (do this alone):</strong> Speak for 3 minutes about your life — who you are, what you do, what happened to you recently, and your plans for the future. Use all 3 tenses naturally.</li>
+            <li><strong>What you've achieved:</strong> 26 letters & sounds → 200+ vocabulary words → 3 tenses → questions → descriptions → opinions → stories → professional English → natural conversation.</li>
+            <li><strong>Your daily English habits going forward:</strong> 30 mins of English content (podcast/YouTube) daily. Speak English for 10 minutes every day, even alone. Learn 5 new words every day. Write one short paragraph in English daily.</li>
+            <li><strong>Best free resources:</strong> BBC Learning English (bbclearningenglish.com), English with Lucy (YouTube), Duolingo (daily vocab), HelloTalk app (speak with native speakers)</li>
+            <li><strong>The golden rule:</strong> Do not be afraid of mistakes. Every English speaker you admire made thousands of mistakes to get there. Speak more than you study. Confidence comes from action, not perfection.</li>
+          </ul>
+          <div class="tip-box">You now have the foundation. The difference between good and great English is simply more exposure and more practice. Immerse yourself: think in English, dream in English, narrate your day in English. Make it your second home.</div>
+          <div class="homework-box">Write a letter to yourself in English describing who you are today and what you want to achieve with English in the next 6 months. Read it every month to stay motivated. 🎓</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="footer-note">
+    <h3>Your English Journey Doesn't End Here</h3>
+    <p>This course gave you the structure. Now give it time. Real fluency comes from daily exposure, fearless speaking, and enjoying the language. Every conversation is a lesson. Every mistake is progress.</p>
+  </div>
+
+</main>
+
+<script>
+function showPhase(index) {
+  document.querySelectorAll('.phase-section').forEach((s, i) => {
+    s.classList.toggle('visible', i === index);
+  });
+  document.querySelectorAll('.phase-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === index);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleDay(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
